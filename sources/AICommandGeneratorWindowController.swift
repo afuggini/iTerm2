@@ -31,10 +31,14 @@ class AICommandGeneratorWindowController: NSWindowController, NSTextFieldDelegat
     @objc var onCommandGenerated: ((String) -> Void)?
     @objc var onDismiss: (() -> Void)?
 
-    var shellName: String = "zsh"
-    var workingDirectory: String = "~"
+    @objc var shellName: String
+    @objc var workingDirectory: String
 
-    override init(window: NSWindow?) {
+    @objc
+    init(shellName: String, workingDirectory: String) {
+        self.shellName = shellName
+        self.workingDirectory = workingDirectory
+
         let panelWidth: CGFloat = 600
         let panelHeight: CGFloat = 48
 
@@ -112,17 +116,11 @@ class AICommandGeneratorWindowController: NSWindowController, NSTextFieldDelegat
         textField.delegate = self
     }
 
-    @objc convenience init(shellName: String, workingDirectory: String) {
-        self.init(window: nil)
-        self.shellName = shellName
-        self.workingDirectory = workingDirectory
-    }
-
     required init?(coder: NSCoder) {
         it_fatalError("init(coder:) not supported")
     }
 
-    @objc func present(relativeTo parentWindow: NSWindow) {
+    @objc func showPanel(in parentWindow: NSWindow) {
         guard let panel = window else { return }
 
         let parentFrame = parentWindow.frame
@@ -145,10 +143,7 @@ class AICommandGeneratorWindowController: NSWindowController, NSTextFieldDelegat
         clickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) {
             [weak self] event in
             guard let self, let panel = self.window else { return event }
-            let locationInPanel = event.locationInWindow
             if event.window != panel {
-                self.dismiss()
-            } else if !panel.contentView!.frame.contains(locationInPanel) {
                 self.dismiss()
             }
             return event
@@ -169,7 +164,7 @@ class AICommandGeneratorWindowController: NSWindowController, NSTextFieldDelegat
         panel.parent?.removeChildWindow(panel)
         panel.orderOut(nil)
 
-        // Defer the callback to avoid releasing self while still executing.
+        // Defer the callback so the caller isn't released mid-execution.
         let callback = onDismiss
         onDismiss = nil
         DispatchQueue.main.async {

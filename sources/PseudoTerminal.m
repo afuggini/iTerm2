@@ -11205,8 +11205,11 @@ typedef NS_ENUM(NSUInteger, iTermBroadcastCommand) {
     }
     if (_aiCommandGeneratorWindowController) {
         [_aiCommandGeneratorWindowController dismiss];
-        [_aiCommandGeneratorWindowController release];
+        [_aiCommandGeneratorWindowController autorelease];
         _aiCommandGeneratorWindowController = nil;
+        return;
+    }
+    if (!self.window) {
         return;
     }
     NSString *cwd = [session.variablesScope valueForVariableName:@"path"] ?: @"~";
@@ -11223,12 +11226,12 @@ typedef NS_ENUM(NSUInteger, iTermBroadcastCommand) {
     _aiCommandGeneratorWindowController.onDismiss = ^{
         PseudoTerminal *strongSelf = weakSelf;
         if (strongSelf) {
-            [strongSelf->_aiCommandGeneratorWindowController release];
+            [strongSelf->_aiCommandGeneratorWindowController autorelease];
             strongSelf->_aiCommandGeneratorWindowController = nil;
             [strongSelf.window makeKeyAndOrderFront:nil];
         }
     };
-    [_aiCommandGeneratorWindowController presentRelativeTo:self.window];
+    [_aiCommandGeneratorWindowController showPanelIn:self.window];
 }
 
 - (IBAction)clearToStartOfSelection:(id)sender {
