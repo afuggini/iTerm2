@@ -1040,6 +1040,7 @@
 		A6069F142DF25D2F00EE6CC7 /* NSMutableAttributedString+iTerm.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6069F132DF25D2C00EE6CC7 /* NSMutableAttributedString+iTerm.swift */; };
 		A6069F162DF25D5E00EE6CC7 /* JSONSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6069F152DF25D5C00EE6CC7 /* JSONSchema.swift */; };
 		A6069F182DF25D8300EE6CC7 /* AITermControllerObjC.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6069F172DF25D8100EE6CC7 /* AITermControllerObjC.swift */; };
+		A41CC1FC370E0A341C7C3839 /* AICommandGeneratorWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322BC20FBF4BDDC6F950D5E9 /* AICommandGeneratorWindowController.swift */; };
 		A6069F1A2DF366E300EE6CC7 /* Pipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6069F192DF366DC00EE6CC7 /* Pipeline.swift */; };
 		A6069F1C2DF3AB3E00EE6CC7 /* LLMVectorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6069F1B2DF3AB3B00EE6CC7 /* LLMVectorStore.swift */; };
 		A6069F1E2DF3AB5F00EE6CC7 /* LLMFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6069F1D2DF3AB5C00EE6CC7 /* LLMFiles.swift */; };
@@ -6389,6 +6390,7 @@
 		A6069F132DF25D2C00EE6CC7 /* NSMutableAttributedString+iTerm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSMutableAttributedString+iTerm.swift"; sourceTree = "<group>"; };
 		A6069F152DF25D5C00EE6CC7 /* JSONSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONSchema.swift; sourceTree = "<group>"; };
 		A6069F172DF25D8100EE6CC7 /* AITermControllerObjC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITermControllerObjC.swift; sourceTree = "<group>"; };
+		322BC20FBF4BDDC6F950D5E9 /* AICommandGeneratorWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AICommandGeneratorWindowController.swift; sourceTree = "<group>"; };
 		A6069F192DF366DC00EE6CC7 /* Pipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pipeline.swift; sourceTree = "<group>"; };
 		A6069F1B2DF3AB3B00EE6CC7 /* LLMVectorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMVectorStore.swift; sourceTree = "<group>"; };
 		A6069F1D2DF3AB5C00EE6CC7 /* LLMFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMFiles.swift; sourceTree = "<group>"; };
@@ -11053,6 +11055,7 @@
 				A6069F1D2DF3AB5C00EE6CC7 /* LLMFiles.swift */,
 				A6069F1B2DF3AB3B00EE6CC7 /* LLMVectorStore.swift */,
 				A6069F192DF366DC00EE6CC7 /* Pipeline.swift */,
+				322BC20FBF4BDDC6F950D5E9 /* AICommandGeneratorWindowController.swift */,
 				A6069F172DF25D8100EE6CC7 /* AITermControllerObjC.swift */,
 				A6069F152DF25D5C00EE6CC7 /* JSONSchema.swift */,
 				A6069F0F2DF25CE500EE6CC7 /* iTermAIError.swift */,
@@ -19221,6 +19224,7 @@
 				A6481655228FD511008E7E0C /* iTermVariablesIndex.m in Sources */,
 				A69FF3D32E14682000AFF7A8 /* Conductor+SSHCommandRunning.swift in Sources */,
 				A6069F182DF25D8300EE6CC7 /* AITermControllerObjC.swift in Sources */,
+				A41CC1FC370E0A341C7C3839 /* AICommandGeneratorWindowController.swift in Sources */,
 				A616CF0D284143A300EF82D0 /* ConductorRecovery.swift in Sources */,
 				A67DAF1F299D634000AD331A /* OffscreenCommandLine.swift in Sources */,
 				A6E9AA1B2F16EE8200A04BAE /* AutomaticProfileSwitchingSession.swift in Sources */,

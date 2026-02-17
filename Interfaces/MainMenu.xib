@@ -862,7 +862,12 @@ DQ
                                     </items>
                                 </menu>
                             </menuItem>
-                            <menuItem title="Clear Buffer" keyEquivalent="k" identifier="Clear Buffer" id="217">
+                            <menuItem title="AI Command Generator" keyEquivalent="k" identifier="AI Command Generator" id="aIG-cM-dGn">
+                                <connections>
+                                    <action selector="showAICommandGenerator:" target="-1" id="aIG-cN-dHo"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Clear Buffer" identifier="Clear Buffer" id="217">
                                 <connections>
                                     <action selector="clearBuffer:" target="-1" id="220"/>
                                 </connections>

@@ -290,6 +290,7 @@ typedef NS_ENUM(int, iTermShouldHaveTitleSeparator) {
     CommandHistoryPopupWindowController *commandHistoryPopup;
     DirectoriesPopupWindowController *_directoriesPopupWindowController;
     AutocompleteView* autocompleteView;
+    AICommandGeneratorWindowController *_aiCommandGeneratorWindowController;
 
     // Window number, used for keyboard shortcut to select a window.
     // This value is 0-based while the UI is 1-based.
@@ -1053,6 +1054,8 @@ ITERM_WEAKLY_REFERENCEABLE
         NSLog(@"Red alert! Current terminal is being freed!");
         [[iTermController sharedInstance] setCurrentTerminal:nil];
     }
+    [_aiCommandGeneratorWindowController dismiss];
+    [_aiCommandGeneratorWindowController release];
     [_broadcastInputHelper release];
     [_windowPositioner release];
     [autocompleteView shutdown];
@@ -11195,6 +11198,39 @@ typedef NS_ENUM(NSUInteger, iTermBroadcastCommand) {
     [[self currentSession] clearScrollbackBuffer];
 }
 
+- (IBAction)showAICommandGenerator:(id)sender {
+    PTYSession *session = [self currentSession];
+    if (!session || session.exited) {
+        return;
+    }
+    if (_aiCommandGeneratorWindowController) {
+        [_aiCommandGeneratorWindowController dismiss];
+        [_aiCommandGeneratorWindowController release];
+        _aiCommandGeneratorWindowController = nil;
+        return;
+    }
+    NSString *cwd = [session.variablesScope valueForVariableName:@"path"] ?: @"~";
+    NSString *shell = session.hostnameToShell[session.currentHost.usernameAndHostname] ?: @"zsh";
+
+    _aiCommandGeneratorWindowController = [[AICommandGeneratorWindowController alloc]
+                                           initWithShellName:shell
+                                           workingDirectory:cwd];
+    __weak PseudoTerminal *weakSelf = self;
+    __weak PTYSession *weakSession = session;
+    _aiCommandGeneratorWindowController.onCommandGenerated = ^(NSString *command) {
+        [weakSession writeTaskNoBroadcast:command];
+    };
+    _aiCommandGeneratorWindowController.onDismiss = ^{
+        PseudoTerminal *strongSelf = weakSelf;
+        if (strongSelf) {
+            [strongSelf->_aiCommandGeneratorWindowController release];
+            strongSelf->_aiCommandGeneratorWindowController = nil;
+            [strongSelf.window makeKeyAndOrderFront:nil];
+        }
+    };
+    [_aiCommandGeneratorWindowController presentRelativeTo:self.window];
+}
+
 - (IBAction)clearToStartOfSelection:(id)sender {
     const long long line = self.currentSession.textview.selection.firstAbsRange.coordRange.start.y;
     [self.currentSession resetMode];
@@ -11546,6 +11582,8 @@ typedef NS_ENUM(NSUInteger, iTermBroadcastCommand) {
         return [[self currentSession] anyTriggerCanBeDisabled];
     } else if (item.action == @selector(toggleTriggerEnabled:)) {
         return YES;
+    } else if (item.action == @selector(showAICommandGenerator:)) {
+        return self.currentSession != nil && !self.currentSession.exited;
     } else if (item.action == @selector(clearScrollbackBuffer:)) {
         return self.currentSession.screen.numberOfScrollbackLines > 0;
     } else if (item.action == @selector(clearToLastMark:)) {
