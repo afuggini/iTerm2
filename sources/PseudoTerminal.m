@@ -11218,19 +11218,29 @@ typedef NS_ENUM(NSUInteger, iTermBroadcastCommand) {
     _aiCommandGeneratorWindowController = [[AICommandGeneratorWindowController alloc]
                                            initWithShellName:shell
                                            workingDirectory:cwd];
-    __weak PseudoTerminal *weakSelf = self;
-    __weak PTYSession *weakSession = session;
-    _aiCommandGeneratorWindowController.onCommandGenerated = ^(NSString *command) {
+    __unsafe_unretained PseudoTerminal *weakSelf = self;
+    __unsafe_unretained PTYSession *weakSession = session;
+
+    // MRC block literals are stack blocks (_NSConcreteStackBlock).
+    // Swift ARC property setters use __retain_OA which stack blocks don't respond to.
+    // Block_copy converts them to heap blocks before passing to Swift.
+    void (^commandBlock)(NSString *) = [^(NSString *command) {
         [weakSession writeTaskNoBroadcast:command];
-    };
-    _aiCommandGeneratorWindowController.onDismiss = ^{
+    } copy];
+    _aiCommandGeneratorWindowController.onCommandGenerated = commandBlock;
+    [commandBlock release];
+
+    void (^dismissBlock)(void) = [^{
         PseudoTerminal *strongSelf = weakSelf;
         if (strongSelf) {
             [strongSelf->_aiCommandGeneratorWindowController autorelease];
             strongSelf->_aiCommandGeneratorWindowController = nil;
             [strongSelf.window makeKeyAndOrderFront:nil];
         }
-    };
+    } copy];
+    _aiCommandGeneratorWindowController.onDismiss = dismissBlock;
+    [dismissBlock release];
+
     [_aiCommandGeneratorWindowController showPanelIn:self.window];
 }
 
